@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardiOrbit - astronaut health triage simulation (prototype)</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">CO</div>
+    <div>
+      <h1>CardiOrbit</h1>
+      <p class="tagline">Six-organ-system astronaut health assessment and integrated triage</p>
+    </div>
+  </div>
+  <div class="banner" role="note">
+    <strong>SIMULATION / PROTOTYPE</strong>
+    <span>Mocked data for demonstration only. Not a clinical tool, not a medical device, not flight-certified. Thresholds are provisional.</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="rail">
+    <h2>Test scenarios</h2>
+    <p class="rail-note">Mocked crew data. Each scenario drives the whole pipeline: all six organ-system modules, then integrated triage.</p>
+    <div id="scenario-list" class="scenario-list"></div>
+
+    <h2 class="rail-sub">Display</h2>
+    <button id="drift-toggle" class="toggle" type="button" aria-pressed="false">Live drift: off</button>
+    <button id="json-toggle" class="toggle" type="button" aria-pressed="false">Raw pipeline JSON: off</button>
+    <p class="rail-note small">Live drift adds a slow random walk to the vitals so you can watch the pipeline re-run. Off by default.</p>
+  </aside>
+
+  <main>
+    <section id="scenario-head" class="panel scenario-head"></section>
+    <section id="triage-summary" class="panel triage-summary"></section>
+    <section id="vitals" class="panel"></section>
+    <section id="modules" class="modules"></section>
+    <section id="triage-detail" class="panel"></section>
+    <section id="diagnoses" class="panel"></section>
+    <section id="config-panel" class="panel"></section>
+    <section id="raw-json" class="panel" hidden></section>
+  </main>
+
+</div>
+
+<footer class="footer">
+  <p><strong>CardiOrbit</strong> is a student prototype built for the NASA Space Apps Challenge 2026 (local event, 6th of October). It implements the seven pseudocode modules and the shared-functions file from the original specification, with mocked inputs.</p>
+  <p>Every number shown is simulated. Nothing here diagnoses, treats or triages a real person. Clinical thresholds are provisional and must be reviewed by a flight surgeon before any real use.</p>
+</footer>
+
+<script src="js/core/common.js"></script>
+<script src="js/core/config.js"></script>
+<script src="js/modules/cardiac.js"></script>
+<script src="js/modules/pulmonary.js"></script>
+<script src="js/modules/neuro.js"></script>
+<script src="js/modules/musculoskeletal.js"></script>
+<script src="js/modules/radiation.js"></script>
+<script src="js/modules/trauma.js"></script>
+<script src="js/modules/triage.js"></script>
+<script src="js/core/orchestrator.js"></script>
+<script src="js/data/scenarios.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>

@@ -430,21 +430,3 @@ C. DELIBERATELY NOT CHANGED
      priority 3 is called "environmental" even though it also carries
      clinical findings (significant arrhythmia, low SpO2). That is her
      naming, so the interface uses it.
-
-KNOWN LIMITS
-------------------------------------------------------------------------
-  * Thresholds are provisional and Earth-derived. She says so herself
-    (SpO2/EtCO2/ respiratory-rate numbers "will change in space"), and the
-    placeholders in item 19 are demo values, not mission values.
-  * The data is mocked. There is no sensor integration, no persistence and
-    no history; each render is a fresh evaluation of the current inputs.
-  * The Shock Index and every other derived value are computed exactly as
-    she specified, not clinically validated.
-  * Nothing here has been reviewed by a clinician or a flight surgeon.
-
-CREDITS
-------------------------------------------------------------------------
-Specification, pseudocode, catalogue, thresholds and clinical reasoning:
-Fatema Muhamad Mahmoud, for the NASA Space Apps Challenge 2026 local event
-(6th of October). This build implements her design; the fixes and
-judgement calls above are the only places it departs from the text.

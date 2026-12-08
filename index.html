@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardiOrbit - astronaut health triage simulation (prototype)</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/experience.css">
+</head>
+<body>
+
+<!-- ============================ ENTRY ============================ -->
+<div class="waiting" id="waiting" hidden>
+  <div class="waiting-inner">
+    <div class="waiting-ring" aria-hidden="true"></div>
+    <h2>Running the assessment</h2>
+    <p class="waiting-step" id="waiting-step">Reading the six organ systems</p>
+    <p class="waiting-note">Simulation. Mocked data, provisional thresholds, not a clinical tool.</p>
+  </div>
+</div>
+<div id="view-entry" class="view">
+<div class="entry-hero" aria-hidden="true"></div>
+<svg class="sky-scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<g class="sky-upper" aria-hidden="true"><circle cx="527" cy="174" r="1.7" fill="#cdbdf5" opacity="0.57"/><circle cx="245" cy="157" r="2.1" fill="#ffffff" opacity="0.62"/><circle cx="497" cy="82" r="2.2" fill="#ffffff" opacity="0.35"/><circle cx="583" cy="22" r="2.6" fill="#a9dcc4" opacity="0.4"/><circle cx="401" cy="267" r="2.8" fill="#a9dcc4" opacity="0.4"/><circle cx="668" cy="68" r="1.5" fill="#ffd98a" opacity="0.49"/><circle cx="429" cy="123" r="1.7" fill="#b9d5f0" opacity="0.58"/><circle cx="1157" cy="232" r="2.2" fill="#ffffff" opacity="0.37"/><circle cx="444" cy="176" r="2.6" fill="#b9d5f0" opacity="0.51"/><circle cx="172" cy="283" r="2.8" fill="#ffd98a" opacity="0.47"/><circle cx="1140" cy="70" r="1.9" fill="#ffffff" opacity="0.37"/><circle cx="837" cy="306" r="2.7" fill="#ffffff" opacity="0.42"/><circle cx="1182" cy="249" r="2.0" fill="#cdbdf5" opacity="0.56"/><circle cx="797" cy="14" r="2.7" fill="#b9d5f0" opacity="0.36"/><circle cx="1305" cy="28" r="2.4" fill="#a9dcc4" opacity="0.38"/><circle cx="1042" cy="296" r="2.4" fill="#b9d5f0" opacity="0.53"/><circle cx="1427" cy="343" r="1.5" fill="#ffd98a" opacity="0.49"/><circle cx="45" cy="256" r="2.7" fill="#a9dcc4" opacity="0.51"/><circle cx="137" cy="254" r="1.6" fill="#b9d5f0" opacity="0.54"/><circle cx="501" cy="53" r="2.3" fill="#a9dcc4" opacity="0.38"/><circle cx="809" cy="251" r="1.5" fill="#cdbdf5" opacity="0.41"/><circle cx="439" cy="52" r="1.6" fill="#cdbdf5" opacity="0.36"/><circle cx="487" cy="351" r="2.1" fill="#a9dcc4" opacity="0.61"/><circle cx="1190" cy="315" r="2.0" fill="#ffffff" opacity="0.42"/><circle cx="221" cy="249" r="2.3" fill="#ffd98a" opacity="0.5"/><circle cx="599" cy="240" r="2.6" fill="#b9d5f0" opacity="0.51"/><circle cx="154" cy="26" r="1.4" fill="#cdbdf5" opacity="0.35"/><circle cx="1358" cy="63" r="2.1" fill="#b9d5f0" opacity="0.56"/><circle cx="348" cy="63" r="2.7" fill="#a9dcc4" opacity="0.43"/><circle cx="1010" cy="280" r="2.4" fill="#a9dcc4" opacity="0.4"/><circle cx="1341" cy="227" r="2.6" fill="#ffd98a" opacity="0.58"/><circle cx="186" cy="276" r="1.9" fill="#cdbdf5" opacity="0.56"/><circle cx="764" cy="356" r="2.1" fill="#ffffff" opacity="0.46"/><circle cx="1104" cy="213" r="2.8" fill="#ffd98a" opacity="0.45"/><circle cx="1160" cy="345" r="1.8" fill="#b9d5f0" opacity="0.42"/><circle cx="221" cy="82" r="1.6" fill="#b9d5f0" opacity="0.41"/><circle cx="1215" cy="327" r="2.2" fill="#ffffff" opacity="0.37"/><circle cx="55" cy="308" r="1.6" fill="#cdbdf5" opacity="0.42"/><circle cx="339" cy="342" r="2.8" fill="#b9d5f0" opacity="0.53"/><circle cx="1287" cy="306" r="2.7" fill="#b9d5f0" opacity="0.59"/><circle cx="625" cy="48" r="1.9" fill="#ffffff" opacity="0.55"/><circle cx="20" cy="32" r="2.0" fill="#cdbdf5" opacity="0.48"/><circle cx="1101" cy="47" r="2.0" fill="#b9d5f0" opacity="0.36"/><circle cx="269" cy="27" r="2.7" fill="#ffd98a" opacity="0.57"/><circle cx="532" cy="332" r="2.7" fill="#cdbdf5" opacity="0.5"/><circle cx="1378" cy="52" r="1.5" fill="#ffffff" opacity="0.62"/><circle cx="83" cy="170" r="2.8" fill="#ffd98a" opacity="0.8"/><circle cx="43" cy="232" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="95" cy="296" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="106" cy="372" r="3.1" fill="#ffffff" opacity="0.8"/><circle cx="75" cy="438" r="2.6" fill="#ffffff" opacity="0.8"/><circle cx="63" cy="502" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="107" cy="566" r="2.7" fill="#ffd98a" opacity="0.8"/><circle cx="106" cy="620" r="2.7" fill="#ffd98a" opacity="0.8"/><circle cx="1408" cy="140" r="3.2" fill="#cdbdf5" opacity="0.8"/><circle cx="1349" cy="208" r="2.7" fill="#cdbdf5" opacity="0.8"/><circle cx="1336" cy="280" r="2.5" fill="#cdbdf5" opacity="0.8"/><circle cx="1402" cy="350" r="3.0" fill="#cdbdf5" opacity="0.8"/><circle cx="1406" cy="430" r="2.6" fill="#cdbdf5" opacity="0.8"/><circle cx="1366" cy="500" r="2.6" fill="#cdbdf5" opacity="0.8"/><circle cx="1406" cy="572" r="2.7" fill="#cdbdf5" opacity="0.8"/><circle cx="1388" cy="636" r="2.8" fill="#ffffff" opacity="0.8"/><g opacity=".7" transform="translate(72 470) rotate(-24) scale(1.35)"><ellipse rx="40" ry="10" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.45"/><ellipse rx="27" ry="7" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.6"/><ellipse rx="15" ry="4" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.8"/><circle r="5" fill="#b09be8" opacity=".95"/></g><g opacity=".7" transform="translate(1386 196) rotate(18) scale(1.15)"><ellipse rx="40" ry="10" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.45"/><ellipse rx="27" ry="7" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.6"/><ellipse rx="15" ry="4" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.8"/><circle r="5" fill="#8fc4ea" opacity=".95"/></g><g opacity=".95" transform="translate(78 296)"><ellipse rx="40" ry="8" fill="none" stroke="#8d7ad6" stroke-width="3" transform="rotate(-16)"/><circle r="24" fill="#c9b8ff" stroke="#8d7ad6" stroke-width="3"/><circle cx="-8" cy="-7" r="4" fill="#e6ddff"/><circle cx="7" cy="8" r="3" fill="#e6ddff"/></g><g opacity=".95" transform="translate(1370 372)"><circle r="19" fill="#ffc9b3" stroke="#e08a63" stroke-width="3"/><path d="M-19 -6 q19 9 38 0" fill="none" stroke="#e08a63" stroke-width="2.4" opacity=".7"/><path d="M-19 6 q19 9 38 0" fill="none" stroke="#e08a63" stroke-width="2.4" opacity=".7"/></g><circle cx="1330" cy="318" r="9" fill="#8fe6c0" stroke="#2f9e78" stroke-width="2.4" opacity=".95"/><circle cx="112" cy="392" r="7" fill="#bfe6ff" stroke="#5aa8d6" stroke-width="2.2" opacity=".95"/><path d="M186 43 Q186 54 197 54 Q186 54 186 65 Q186 54 175 54 Q186 54 186 43 Z" fill="#ffd24a" opacity=".7"/><path d="M1290 31 Q1290 42 1301 42 Q1290 42 1290 53 Q1290 42 1279 42 Q1290 42 1290 31 Z" fill="#ffd24a" opacity=".7"/><path d="M140 139 Q140 150 151 150 Q140 150 140 161 Q140 150 129 150 Q140 150 140 139 Z" fill="#ffd24a" opacity=".7"/><path d="M1330 589 Q1330 600 1341 600 Q1330 600 1330 611 Q1330 600 1319 600 Q1330 600 1330 589 Z" fill="#ffd24a" opacity=".7"/><path d="M660 15 Q660 26 671 26 Q660 26 660 37 Q660 26 649 26 Q660 26 660 15 Z" fill="#ffd24a" opacity=".7"/><path d="M1010 289 Q1010 300 1021 300 Q1010 300 1010 311 Q1010 300 999 300 Q1010 300 1010 289 Z" fill="#ffd24a" opacity=".7"/><path d="M300 459 Q300 470 311 470 Q300 470 300 481 Q300 470 289 470 Q300 470 300 459 Z" fill="#ffd24a" opacity=".7"/><path d="M1150 139 Q1150 150 1161 150 Q1150 150 1150 161 Q1150 150 1139 150 Q1150 150 1150 139 Z" fill="#ffd24a" opacity=".7"/></g>
+  <g fill="#ffffff">
+    <circle cx="1180" cy="52" r="2.6"/><circle cx="980" cy="118" r="2"/><circle cx="1324" cy="152" r="2.2"/>
+    <circle cx="862" cy="44" r="1.8"/><circle cx="702" cy="96" r="2.2"/><circle cx="424" cy="54" r="1.8"/>
+    <circle cx="1262" cy="250" r="2"/><circle cx="548" cy="140" r="1.8"/><circle cx="300" cy="26" r="2"/>
+    <circle cx="120" cy="120" r="1.8"/><circle cx="240" cy="200" r="1.6"/><circle cx="640" cy="210" r="1.8"/>
+    <circle cx="1060" cy="320" r="1.8"/><circle cx="1390" cy="330" r="2"/><circle cx="760" cy="300" r="1.6"/>
+    <circle cx="480" cy="250" r="1.6"/><circle cx="1340" cy="60" r="1.6"/>
+  </g>
+  <path d="M1112 78 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#ffd24a"/>
+  <path d="M756 190 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd24a"/>
+  <path d="M432 236 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffffff" opacity=".9"/>
+  <path d="M214 108 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" fill="#ffffff" opacity=".85"/>
+
+  <path d="M1332 118 L1168 206" stroke="#ffe6a8" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+  <path d="M1332 118 L1210 182" stroke="#fff3e0" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <circle cx="1334" cy="116" r="9" fill="#fff3e0" stroke="#1f3a5f" stroke-width="3"/>
+
+  <g>
+    <circle cx="1240" cy="632" r="332" fill="#ff9d8c"/>
+    <clipPath id="ggA"><circle cx="1240" cy="632" r="332"/></clipPath>
+    <g clip-path="url(#ggA)">
+      <rect x="880" y="296" width="740" height="46" fill="#ffd7b0"/>
+      <rect x="880" y="348" width="740" height="34" fill="#ffb488"/>
+      <rect x="880" y="388" width="740" height="54" fill="#ff8f7a"/>
+      <rect x="880" y="448" width="740" height="30" fill="#ffe6c9"/>
+      <rect x="880" y="484" width="740" height="58" fill="#ff9d8c"/>
+      <rect x="880" y="548" width="740" height="36" fill="#ff7a6b"/>
+      <rect x="880" y="590" width="740" height="60" fill="#ffb488"/>
+    </g>
+    <circle cx="1240" cy="632" r="332" fill="none" stroke="#1f3a5f" stroke-width="6"/>
+  </g>
+  <g>
+    <circle cx="96" cy="646" r="206" fill="#ffd7b0"/>
+    <clipPath id="ggAb"><circle cx="96" cy="646" r="206"/></clipPath>
+    <g clip-path="url(#ggAb)">
+      <rect x="-160" y="470" width="520" height="34" fill="#ffb488"/>
+      <rect x="-160" y="512" width="520" height="26" fill="#ffe6c9"/>
+      <rect x="-160" y="546" width="520" height="42" fill="#ff9d8c"/>
+      <rect x="-160" y="596" width="520" height="30" fill="#ffd7b0"/>
+    </g>
+    <circle cx="96" cy="646" r="206" fill="none" stroke="#1f3a5f" stroke-width="6"/>
+  </g>
+
+  <g>
+    <circle cx="892" cy="486" r="56" fill="#c9b8ff" stroke="#1f3a5f" stroke-width="5"/>
+    <ellipse cx="892" cy="486" rx="98" ry="22" fill="none" stroke="#1f3a5f" stroke-width="6" transform="rotate(-16 892 486)"/>
+  </g>
+  <g>
+    <circle cx="560" cy="536" r="36" fill="#8fe6c0" stroke="#1f3a5f" stroke-width="4.5"/>
+    <ellipse cx="560" cy="536" rx="62" ry="14" fill="none" stroke="#1f3a5f" stroke-width="5" transform="rotate(12 560 536)"/>
+  </g>
+  <g>
+    <circle cx="1044" cy="392" r="28" fill="#fff3e0" stroke="#1f3a5f" stroke-width="4"/>
+    <circle cx="1034" cy="384" r="6.5" fill="#f0dcc2"/>
+    <circle cx="1053" cy="402" r="4.5" fill="#f0dcc2"/>
+  </g>
+
+  <path d="M-20 500 q64 -44 128 -12 q52 -52 124 -20 q62 -32 122 8 q72 -40 142 -2 q62 -28 132 10 q70 -20 142 18 q62 16 132 -2 q72 -12 142 20 q62 18 124 -2 q62 -12 122 22 L1460 640 L-20 640 Z" fill="#fff3e0" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-20 556 q70 -42 140 -8 q60 -32 130 4 q70 -32 140 4 q62 -24 132 10 q70 -14 140 22 q62 8 132 -12 q70 -16 132 18 q62 22 122 -4 L1460 640 L-20 640 Z" fill="#ffc2b4" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-20 600 q80 -28 160 2 q70 -22 150 6 q80 -16 160 8 q70 6 150 -6 q80 -10 160 12 q70 12 150 -4 q80 -10 150 14 L1460 640 L-20 640 Z" fill="#ff9d8c" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M700 566 q60 -24 120 0 q56 -18 116 8 q60 -6 118 12 L1460 640 L700 640 Z" fill="#7fd8d0" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+</svg>
+
+<div class="sky-stars" aria-hidden="true"></div>
+<div class="sky-grain" aria-hidden="true"></div>
+  <div class="entry-wrap">
+
+    <section class="entry-brand">
+      <img class="logo-lockup" src="img/logo-lockup.png" alt="CardiOrbit">
+      <h1 class="entry-title">Who is flying today?</h1>
+      <p class="entry-lede">Register a crew member, then throw a bad day at them and watch six organ systems and the integrated triage respond.</p>
+      <ul class="entry-facts">
+        <li><span class="ico" data-icon="astronaut" aria-hidden="true"></span><span><b>Your crew, your baseline</b>Your resting numbers are where every later reading starts.</span></li>
+        <li><span class="ico" data-icon="sliders" aria-hidden="true"></span><span><b>You build the bad day</b>Combine insults freely and set how bad each one gets. None of it is fixed.</span></li>
+        <li><span class="ico" data-icon="heart" aria-hidden="true"></span><span><b>Six systems, one answer</b>Cardiac, pulmonary, neuro, musculoskeletal, radiation and trauma feed one integrated triage.</span></li>
+      </ul>
+      <p class="entry-note">Student prototype for the NASA Space Apps Challenge 2026. Everything here is simulated: the numbers are made up and the clinical thresholds are provisional, so this is not a medical tool and must not be used on a real person.</p>
+    </section>
+
+    <section class="entry-card">
+      <h2>Crew intake</h2>
+      <p class="hint">No account, nothing saved on a server. This stays in your browser.</p>
+
+      <form id="entry-form" autocomplete="off">
+        <label class="field">
+          <span>Crew member name</span>
+          <input id="f-name" type="text" maxlength="40" placeholder="e.g. Fatema">
+        </label>
+
+        <label class="field">
+          <span>Role on the crew</span>
+          <select id="f-role">
+            <option>Commander</option>
+            <option>Pilot</option>
+            <option>Flight engineer</option>
+            <option selected>Mission specialist</option>
+            <option>Medical officer</option>
+            <option>Science officer</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Mission day</span>
+            <input id="f-day" type="number" min="1" max="900" step="1" value="42">
+          </label>
+          <label class="field">
+            <span>Resting heart rate (bpm)</span>
+            <input id="f-hr" type="number" min="35" max="120" step="1" value="68">
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Usual blood pressure</span>
+            <span class="pair">
+              <input id="f-sbp" type="number" min="70" max="200" step="1" value="118" aria-label="Systolic">
+              <span>/</span>
+              <input id="f-dbp" type="number" min="40" max="130" step="1" value="76" aria-label="Diastolic">
+            </span>
+          </label>
+          <label class="field">
+            <span>Usual sleep (hours)</span>
+            <input id="f-sleep" type="number" min="0" max="12" step="0.5" value="7.5">
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Daily exercise (minutes)</span>
+            <input id="f-ex" type="number" min="0" max="240" step="5" value="60">
+          </label>
+          <label class="field">
+            <span>Career dose so far (mSv)</span>
+            <input id="f-dose" type="number" min="0" max="2000" step="1" value="120">
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Grip strength (kg)</span>
+            <input id="f-grip" type="number" min="10" max="90" step="1" value="48">
+          </label>
+        </div>
+
+        <div class="entry-actions">
+          <button class="btn primary" type="submit">Start the mission</button>
+          <button class="btn ghost" id="f-guest" type="button">Just look around</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="entry-cosmos">
+<svg class="cosmos" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g><path d="M150 43 Q150 52 159 52 Q150 52 150 61 Q150 52 141 52 Q150 52 150 43 Z" fill="#ffd24a" opacity=".95"/><path d="M340 24 Q340 30 346 30 Q340 30 340 36 Q340 30 334 30 Q340 30 340 24 Z" fill="#ffd24a" opacity=".95"/><path d="M700 36 Q700 44 708 44 Q700 44 700 52 Q700 44 692 44 Q700 44 700 36 Z" fill="#ffd24a" opacity=".95"/><path d="M985 28 Q985 34 991 34 Q985 34 985 40 Q985 34 979 34 Q985 34 985 28 Z" fill="#ffd24a" opacity=".95"/><path d="M1180 89 Q1180 96 1187 96 Q1180 96 1180 103 Q1180 96 1173 96 Q1180 96 1180 89 Z" fill="#ffd24a" opacity=".95"/><circle cx="240" cy="88" r="2.5" fill="#ffffff"/><circle cx="640" cy="20" r="2.5" fill="#ffffff"/><circle cx="900" cy="88" r="2.5" fill="#ffffff"/></g>
+  <circle cx="470" cy="58" r="9" fill="#bfe6ff"/>
+  <circle cx="962" cy="46" r="7" fill="#ffd9c6"/>
+  <g class="bob bob-c">
+    <circle cx="92" cy="234" r="26" fill="#c9b8ff" stroke="#7f68d6" stroke-width="4"/>
+    <circle cx="84" cy="226" r="5.5" fill="#e6ddff"/>
+    <circle cx="102" cy="242" r="4" fill="#e6ddff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="300" cy="220" r="46" fill="#8fe6c0" stroke="#2f9e78" stroke-width="4.5"/>
+    <circle cx="283" cy="208" r="5.5" fill="#1f3d4d"/>
+    <circle cx="317" cy="208" r="5.5" fill="#1f3d4d"/>
+    <path d="M280 232 q20 18 40 0" fill="none" stroke="#1f3d4d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="562" cy="238" r="34" fill="#ff9d8c" stroke="#d9664f" stroke-width="4"/>
+    <circle cx="550" cy="226" r="7" fill="#ffd2c9"/>
+    <circle cx="576" cy="244" r="5" fill="#ffd2c9"/>
+  </g>
+  <g class="bob bob-c">
+    <circle cx="832" cy="212" r="40" fill="#8fd0ff" stroke="#2f7fb0" stroke-width="4"/>
+    <ellipse cx="832" cy="212" rx="72" ry="17" fill="none" stroke="#2f7fb0" stroke-width="5.5" transform="rotate(-16 832 212)"/>
+  </g>
+  <g class="bob bob-a">
+    <g stroke="#f6b23f" stroke-width="7" stroke-linecap="round"><line x1="1170.0" y1="150.0" x2="1190.0" y2="150.0"/><line x1="1143.6" y1="213.6" x2="1157.8" y2="227.8"/><line x1="1080.0" y1="240.0" x2="1080.0" y2="260.0"/><line x1="1016.4" y1="213.6" x2="1002.2" y2="227.8"/><line x1="990.0" y1="150.0" x2="970.0" y2="150.0"/><line x1="1016.4" y1="86.4" x2="1002.2" y2="72.2"/><line x1="1080.0" y1="60.0" x2="1080.0" y2="40.0"/><line x1="1143.6" y1="86.4" x2="1157.8" y2="72.2"/></g>
+    <circle cx="1080" cy="150" r="76" fill="#ffd24a" stroke="#eda63a" stroke-width="5"/>
+    <circle cx="1058" cy="138" r="7" fill="#2a3b5c"/>
+    <circle cx="1102" cy="138" r="7" fill="#2a3b5c"/>
+    <path d="M1052 166 q28 26 56 0" fill="none" stroke="#2a3b5c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="1006" cy="232" r="18" fill="#a8dcff" stroke="#2f7fb0" stroke-width="3"/>
+    <circle cx="1000" cy="226" r="4" fill="#e2f3ff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="700" cy="238" r="15" fill="#ffd7b0" stroke="#e0a06a" stroke-width="3"/>
+  </g>
+  <circle cx="902" cy="146" r="7" fill="#e9f6ff" stroke="#9fc9e8" stroke-width="2.5"/>
+  <path d="M872 66 L806 104" stroke="#ffe6a8" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <circle cx="876" cy="63" r="4" fill="#fff3cd"/>
+  <circle cx="1092" cy="98" r="2.6" fill="#ffffff"/>
+  <circle cx="58" cy="122" r="2.6" fill="#ffffff"/>
+  <circle cx="420" cy="118" r="2.2" fill="#ffffff"/>
+  <circle cx="740" cy="112" r="2.2" fill="#ffffff"/>
+</svg>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================ APP ============================ -->
+<div id="view-app" class="view" hidden>
+<svg class="sky-scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<g class="sky-upper" aria-hidden="true"><circle cx="527" cy="174" r="1.7" fill="#cdbdf5" opacity="0.57"/><circle cx="245" cy="157" r="2.1" fill="#ffffff" opacity="0.62"/><circle cx="497" cy="82" r="2.2" fill="#ffffff" opacity="0.35"/><circle cx="583" cy="22" r="2.6" fill="#a9dcc4" opacity="0.4"/><circle cx="401" cy="267" r="2.8" fill="#a9dcc4" opacity="0.4"/><circle cx="668" cy="68" r="1.5" fill="#ffd98a" opacity="0.49"/><circle cx="429" cy="123" r="1.7" fill="#b9d5f0" opacity="0.58"/><circle cx="1157" cy="232" r="2.2" fill="#ffffff" opacity="0.37"/><circle cx="444" cy="176" r="2.6" fill="#b9d5f0" opacity="0.51"/><circle cx="172" cy="283" r="2.8" fill="#ffd98a" opacity="0.47"/><circle cx="1140" cy="70" r="1.9" fill="#ffffff" opacity="0.37"/><circle cx="837" cy="306" r="2.7" fill="#ffffff" opacity="0.42"/><circle cx="1182" cy="249" r="2.0" fill="#cdbdf5" opacity="0.56"/><circle cx="797" cy="14" r="2.7" fill="#b9d5f0" opacity="0.36"/><circle cx="1305" cy="28" r="2.4" fill="#a9dcc4" opacity="0.38"/><circle cx="1042" cy="296" r="2.4" fill="#b9d5f0" opacity="0.53"/><circle cx="1427" cy="343" r="1.5" fill="#ffd98a" opacity="0.49"/><circle cx="45" cy="256" r="2.7" fill="#a9dcc4" opacity="0.51"/><circle cx="137" cy="254" r="1.6" fill="#b9d5f0" opacity="0.54"/><circle cx="501" cy="53" r="2.3" fill="#a9dcc4" opacity="0.38"/><circle cx="809" cy="251" r="1.5" fill="#cdbdf5" opacity="0.41"/><circle cx="439" cy="52" r="1.6" fill="#cdbdf5" opacity="0.36"/><circle cx="487" cy="351" r="2.1" fill="#a9dcc4" opacity="0.61"/><circle cx="1190" cy="315" r="2.0" fill="#ffffff" opacity="0.42"/><circle cx="221" cy="249" r="2.3" fill="#ffd98a" opacity="0.5"/><circle cx="599" cy="240" r="2.6" fill="#b9d5f0" opacity="0.51"/><circle cx="154" cy="26" r="1.4" fill="#cdbdf5" opacity="0.35"/><circle cx="1358" cy="63" r="2.1" fill="#b9d5f0" opacity="0.56"/><circle cx="348" cy="63" r="2.7" fill="#a9dcc4" opacity="0.43"/><circle cx="1010" cy="280" r="2.4" fill="#a9dcc4" opacity="0.4"/><circle cx="1341" cy="227" r="2.6" fill="#ffd98a" opacity="0.58"/><circle cx="186" cy="276" r="1.9" fill="#cdbdf5" opacity="0.56"/><circle cx="764" cy="356" r="2.1" fill="#ffffff" opacity="0.46"/><circle cx="1104" cy="213" r="2.8" fill="#ffd98a" opacity="0.45"/><circle cx="1160" cy="345" r="1.8" fill="#b9d5f0" opacity="0.42"/><circle cx="221" cy="82" r="1.6" fill="#b9d5f0" opacity="0.41"/><circle cx="1215" cy="327" r="2.2" fill="#ffffff" opacity="0.37"/><circle cx="55" cy="308" r="1.6" fill="#cdbdf5" opacity="0.42"/><circle cx="339" cy="342" r="2.8" fill="#b9d5f0" opacity="0.53"/><circle cx="1287" cy="306" r="2.7" fill="#b9d5f0" opacity="0.59"/><circle cx="625" cy="48" r="1.9" fill="#ffffff" opacity="0.55"/><circle cx="20" cy="32" r="2.0" fill="#cdbdf5" opacity="0.48"/><circle cx="1101" cy="47" r="2.0" fill="#b9d5f0" opacity="0.36"/><circle cx="269" cy="27" r="2.7" fill="#ffd98a" opacity="0.57"/><circle cx="532" cy="332" r="2.7" fill="#cdbdf5" opacity="0.5"/><circle cx="1378" cy="52" r="1.5" fill="#ffffff" opacity="0.62"/><circle cx="83" cy="170" r="2.8" fill="#ffd98a" opacity="0.8"/><circle cx="43" cy="232" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="95" cy="296" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="106" cy="372" r="3.1" fill="#ffffff" opacity="0.8"/><circle cx="75" cy="438" r="2.6" fill="#ffffff" opacity="0.8"/><circle cx="63" cy="502" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="107" cy="566" r="2.7" fill="#ffd98a" opacity="0.8"/><circle cx="106" cy="620" r="2.7" fill="#ffd98a" opacity="0.8"/><circle cx="1408" cy="140" r="3.2" fill="#cdbdf5" opacity="0.8"/><circle cx="1349" cy="208" r="2.7" fill="#cdbdf5" opacity="0.8"/><circle cx="1336" cy="280" r="2.5" fill="#cdbdf5" opacity="0.8"/><circle cx="1402" cy="350" r="3.0" fill="#cdbdf5" opacity="0.8"/><circle cx="1406" cy="430" r="2.6" fill="#cdbdf5" opacity="0.8"/><circle cx="1366" cy="500" r="2.6" fill="#cdbdf5" opacity="0.8"/><circle cx="1406" cy="572" r="2.7" fill="#cdbdf5" opacity="0.8"/><circle cx="1388" cy="636" r="2.8" fill="#ffffff" opacity="0.8"/><g opacity=".7" transform="translate(72 470) rotate(-24) scale(1.35)"><ellipse rx="40" ry="10" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.45"/><ellipse rx="27" ry="7" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.6"/><ellipse rx="15" ry="4" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.8"/><circle r="5" fill="#b09be8" opacity=".95"/></g><g opacity=".7" transform="translate(1386 196) rotate(18) scale(1.15)"><ellipse rx="40" ry="10" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.45"/><ellipse rx="27" ry="7" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.6"/><ellipse rx="15" ry="4" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.8"/><circle r="5" fill="#8fc4ea" opacity=".95"/></g><g opacity=".95" transform="translate(78 296)"><ellipse rx="40" ry="8" fill="none" stroke="#8d7ad6" stroke-width="3" transform="rotate(-16)"/><circle r="24" fill="#c9b8ff" stroke="#8d7ad6" stroke-width="3"/><circle cx="-8" cy="-7" r="4" fill="#e6ddff"/><circle cx="7" cy="8" r="3" fill="#e6ddff"/></g><g opacity=".95" transform="translate(1370 372)"><circle r="19" fill="#ffc9b3" stroke="#e08a63" stroke-width="3"/><path d="M-19 -6 q19 9 38 0" fill="none" stroke="#e08a63" stroke-width="2.4" opacity=".7"/><path d="M-19 6 q19 9 38 0" fill="none" stroke="#e08a63" stroke-width="2.4" opacity=".7"/></g><circle cx="1330" cy="318" r="9" fill="#8fe6c0" stroke="#2f9e78" stroke-width="2.4" opacity=".95"/><circle cx="112" cy="392" r="7" fill="#bfe6ff" stroke="#5aa8d6" stroke-width="2.2" opacity=".95"/><path d="M186 43 Q186 54 197 54 Q186 54 186 65 Q186 54 175 54 Q186 54 186 43 Z" fill="#ffd24a" opacity=".7"/><path d="M1290 31 Q1290 42 1301 42 Q1290 42 1290 53 Q1290 42 1279 42 Q1290 42 1290 31 Z" fill="#ffd24a" opacity=".7"/><path d="M140 139 Q140 150 151 150 Q140 150 140 161 Q140 150 129 150 Q140 150 140 139 Z" fill="#ffd24a" opacity=".7"/><path d="M1330 589 Q1330 600 1341 600 Q1330 600 1330 611 Q1330 600 1319 600 Q1330 600 1330 589 Z" fill="#ffd24a" opacity=".7"/><path d="M660 15 Q660 26 671 26 Q660 26 660 37 Q660 26 649 26 Q660 26 660 15 Z" fill="#ffd24a" opacity=".7"/><path d="M1010 289 Q1010 300 1021 300 Q1010 300 1010 311 Q1010 300 999 300 Q1010 300 1010 289 Z" fill="#ffd24a" opacity=".7"/><path d="M300 459 Q300 470 311 470 Q300 470 300 481 Q300 470 289 470 Q300 470 300 459 Z" fill="#ffd24a" opacity=".7"/><path d="M1150 139 Q1150 150 1161 150 Q1150 150 1150 161 Q1150 150 1139 150 Q1150 150 1150 139 Z" fill="#ffd24a" opacity=".7"/></g>
+  <g fill="#ffffff">
+    <circle cx="1180" cy="52" r="2.6"/><circle cx="980" cy="118" r="2"/><circle cx="1324" cy="152" r="2.2"/>
+    <circle cx="862" cy="44" r="1.8"/><circle cx="702" cy="96" r="2.2"/><circle cx="424" cy="54" r="1.8"/>
+    <circle cx="1262" cy="250" r="2"/><circle cx="548" cy="140" r="1.8"/><circle cx="300" cy="26" r="2"/>
+    <circle cx="120" cy="120" r="1.8"/><circle cx="240" cy="200" r="1.6"/><circle cx="640" cy="210" r="1.8"/>
+    <circle cx="1060" cy="320" r="1.8"/><circle cx="1390" cy="330" r="2"/><circle cx="760" cy="300" r="1.6"/>
+    <circle cx="480" cy="250" r="1.6"/><circle cx="1340" cy="60" r="1.6"/>
+  </g>
+  <path d="M1112 78 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#ffd24a"/>
+  <path d="M756 190 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd24a"/>
+  <path d="M432 236 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffffff" opacity=".9"/>
+  <path d="M214 108 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" fill="#ffffff" opacity=".85"/>
+
+  <path d="M1332 118 L1168 206" stroke="#ffe6a8" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+  <path d="M1332 118 L1210 182" stroke="#fff3e0" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <circle cx="1334" cy="116" r="9" fill="#fff3e0" stroke="#1f3a5f" stroke-width="3"/>
+
+  <g>
+    <circle cx="1240" cy="632" r="332" fill="#ff9d8c"/>
+    <clipPath id="ggB"><circle cx="1240" cy="632" r="332"/></clipPath>
+    <g clip-path="url(#ggB)">
+      <rect x="880" y="296" width="740" height="46" fill="#ffd7b0"/>
+      <rect x="880" y="348" width="740" height="34" fill="#ffb488"/>
+      <rect x="880" y="388" width="740" height="54" fill="#ff8f7a"/>
+      <rect x="880" y="448" width="740" height="30" fill="#ffe6c9"/>
+      <rect x="880" y="484" width="740" height="58" fill="#ff9d8c"/>
+      <rect x="880" y="548" width="740" height="36" fill="#ff7a6b"/>
+      <rect x="880" y="590" width="740" height="60" fill="#ffb488"/>
+    </g>
+    <circle cx="1240" cy="632" r="332" fill="none" stroke="#1f3a5f" stroke-width="6"/>
+  </g>
+  <g>
+    <circle cx="96" cy="646" r="206" fill="#ffd7b0"/>
+    <clipPath id="ggBb"><circle cx="96" cy="646" r="206"/></clipPath>
+    <g clip-path="url(#ggBb)">
+      <rect x="-160" y="470" width="520" height="34" fill="#ffb488"/>
+      <rect x="-160" y="512" width="520" height="26" fill="#ffe6c9"/>
+      <rect x="-160" y="546" width="520" height="42" fill="#ff9d8c"/>
+      <rect x="-160" y="596" width="520" height="30" fill="#ffd7b0"/>
+    </g>
+    <circle cx="96" cy="646" r="206" fill="none" stroke="#1f3a5f" stroke-width="6"/>
+  </g>
+
+  <g>
+    <circle cx="892" cy="486" r="56" fill="#c9b8ff" stroke="#1f3a5f" stroke-width="5"/>
+    <ellipse cx="892" cy="486" rx="98" ry="22" fill="none" stroke="#1f3a5f" stroke-width="6" transform="rotate(-16 892 486)"/>
+  </g>
+  <g>
+    <circle cx="560" cy="536" r="36" fill="#8fe6c0" stroke="#1f3a5f" stroke-width="4.5"/>
+    <ellipse cx="560" cy="536" rx="62" ry="14" fill="none" stroke="#1f3a5f" stroke-width="5" transform="rotate(12 560 536)"/>
+  </g>
+  <g>
+    <circle cx="1044" cy="392" r="28" fill="#fff3e0" stroke="#1f3a5f" stroke-width="4"/>
+    <circle cx="1034" cy="384" r="6.5" fill="#f0dcc2"/>
+    <circle cx="1053" cy="402" r="4.5" fill="#f0dcc2"/>
+  </g>
+
+  <path d="M-20 500 q64 -44 128 -12 q52 -52 124 -20 q62 -32 122 8 q72 -40 142 -2 q62 -28 132 10 q70 -20 142 18 q62 16 132 -2 q72 -12 142 20 q62 18 124 -2 q62 -12 122 22 L1460 640 L-20 640 Z" fill="#fff3e0" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-20 556 q70 -42 140 -8 q60 -32 130 4 q70 -32 140 4 q62 -24 132 10 q70 -14 140 22 q62 8 132 -12 q70 -16 132 18 q62 22 122 -4 L1460 640 L-20 640 Z" fill="#ffc2b4" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-20 600 q80 -28 160 2 q70 -22 150 6 q80 -16 160 8 q70 6 150 -6 q80 -10 160 12 q70 12 150 -4 q80 -10 150 14 L1460 640 L-20 640 Z" fill="#ff9d8c" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M700 566 q60 -24 120 0 q56 -18 116 8 q60 -6 118 12 L1460 640 L700 640 Z" fill="#7fd8d0" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+</svg>
+
+<div class="sky-stars" aria-hidden="true"></div>
+<div class="sky-grain" aria-hidden="true"></div>
+
+  <header class="appbar">
+    <button class="brand-slot" type="button" data-route="entry" aria-label="Back to crew intake">
+      <img src="img/logo-mark.png" alt="">
+      <span class="wordmark">CardiOrbit<small>ASTRA-HEALTH MONITORING</small></span>
+    </button>
+    <nav class="nav" aria-label="Views">
+      <button class="nav-pill" type="button" data-route="mission">Mission</button>
+      <button class="nav-pill" type="button" data-route="builder">Build a bad day</button>
+      <button class="nav-pill" type="button" data-route="clinical">Clinical view</button>
+    </nav>
+  </header>
+
+  <div class="wrap">
+
+    <!-- ---------- builder ---------- -->
+    <section class="pane" id="pane-builder">
+      <div class="builder-head">
+        <div>
+          <h2>Build a bad day</h2>
+          <p>Combine as many insults as you like and set how bad each one gets. Your exact combination goes through the engine, so two different builds give different vitals and different alerts.</p>
+        </div>
+      </div>
+
+      <div class="builder-actions">
+        <span id="builder-count" class="muted"></span>
+        <span style="flex:1"></span>
+        <div id="preset-row" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <button class="chip-btn" id="randomise" type="button">Surprise me</button>
+        <button class="chip-btn" id="clear-all" type="button">Clear all</button>
+      </div>
+
+      <div class="builder-live">
+        <div id="builder-preview"></div>
+        <button class="btn primary" type="button" data-route="mission" data-assess="1">See what happens</button>
+      </div>
+
+      <div class="insult-grid" id="insult-grid"></div>
+      <div class="builder-cosmos">
+<svg class="cosmos" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g><path d="M150 43 Q150 52 159 52 Q150 52 150 61 Q150 52 141 52 Q150 52 150 43 Z" fill="#ffd24a" opacity=".95"/><path d="M340 24 Q340 30 346 30 Q340 30 340 36 Q340 30 334 30 Q340 30 340 24 Z" fill="#ffd24a" opacity=".95"/><path d="M700 36 Q700 44 708 44 Q700 44 700 52 Q700 44 692 44 Q700 44 700 36 Z" fill="#ffd24a" opacity=".95"/><path d="M985 28 Q985 34 991 34 Q985 34 985 40 Q985 34 979 34 Q985 34 985 28 Z" fill="#ffd24a" opacity=".95"/><path d="M1180 89 Q1180 96 1187 96 Q1180 96 1180 103 Q1180 96 1173 96 Q1180 96 1180 89 Z" fill="#ffd24a" opacity=".95"/><circle cx="240" cy="88" r="2.5" fill="#ffffff"/><circle cx="640" cy="20" r="2.5" fill="#ffffff"/><circle cx="900" cy="88" r="2.5" fill="#ffffff"/></g>
+  <circle cx="470" cy="58" r="9" fill="#bfe6ff"/>
+  <circle cx="962" cy="46" r="7" fill="#ffd9c6"/>
+  <g class="bob bob-c">
+    <circle cx="92" cy="234" r="26" fill="#c9b8ff" stroke="#7f68d6" stroke-width="4"/>
+    <circle cx="84" cy="226" r="5.5" fill="#e6ddff"/>
+    <circle cx="102" cy="242" r="4" fill="#e6ddff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="300" cy="220" r="46" fill="#8fe6c0" stroke="#2f9e78" stroke-width="4.5"/>
+    <circle cx="283" cy="208" r="5.5" fill="#1f3d4d"/>
+    <circle cx="317" cy="208" r="5.5" fill="#1f3d4d"/>
+    <path d="M280 232 q20 18 40 0" fill="none" stroke="#1f3d4d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="562" cy="238" r="34" fill="#ff9d8c" stroke="#d9664f" stroke-width="4"/>
+    <circle cx="550" cy="226" r="7" fill="#ffd2c9"/>
+    <circle cx="576" cy="244" r="5" fill="#ffd2c9"/>
+  </g>
+  <g class="bob bob-c">
+    <circle cx="832" cy="212" r="40" fill="#8fd0ff" stroke="#2f7fb0" stroke-width="4"/>
+    <ellipse cx="832" cy="212" rx="72" ry="17" fill="none" stroke="#2f7fb0" stroke-width="5.5" transform="rotate(-16 832 212)"/>
+  </g>
+  <g class="bob bob-a">
+    <g stroke="#f6b23f" stroke-width="7" stroke-linecap="round"><line x1="1170.0" y1="150.0" x2="1190.0" y2="150.0"/><line x1="1143.6" y1="213.6" x2="1157.8" y2="227.8"/><line x1="1080.0" y1="240.0" x2="1080.0" y2="260.0"/><line x1="1016.4" y1="213.6" x2="1002.2" y2="227.8"/><line x1="990.0" y1="150.0" x2="970.0" y2="150.0"/><line x1="1016.4" y1="86.4" x2="1002.2" y2="72.2"/><line x1="1080.0" y1="60.0" x2="1080.0" y2="40.0"/><line x1="1143.6" y1="86.4" x2="1157.8" y2="72.2"/></g>
+    <circle cx="1080" cy="150" r="76" fill="#ffd24a" stroke="#eda63a" stroke-width="5"/>
+    <circle cx="1058" cy="138" r="7" fill="#2a3b5c"/>
+    <circle cx="1102" cy="138" r="7" fill="#2a3b5c"/>
+    <path d="M1052 166 q28 26 56 0" fill="none" stroke="#2a3b5c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="1006" cy="232" r="18" fill="#a8dcff" stroke="#2f7fb0" stroke-width="3"/>
+    <circle cx="1000" cy="226" r="4" fill="#e2f3ff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="700" cy="238" r="15" fill="#ffd7b0" stroke="#e0a06a" stroke-width="3"/>
+  </g>
+  <circle cx="902" cy="146" r="7" fill="#e9f6ff" stroke="#9fc9e8" stroke-width="2.5"/>
+  <path d="M872 66 L806 104" stroke="#ffe6a8" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <circle cx="876" cy="63" r="4" fill="#fff3cd"/>
+  <circle cx="1092" cy="98" r="2.6" fill="#ffffff"/>
+  <circle cx="58" cy="122" r="2.6" fill="#ffffff"/>
+  <circle cx="420" cy="118" r="2.2" fill="#ffffff"/>
+  <circle cx="740" cy="112" r="2.2" fill="#ffffff"/>
+</svg>
+      </div>
+    </section>
+
+    <!-- ---------- mission ---------- -->
+    <section class="pane" id="pane-mission">
+      <div class="hero" id="hero"></div>
+
+      <div class="card action-card" id="protocols-card"></div>
+
+      <h3 class="section-title">Vitals right now</h3>
+      <div class="vitals-strip" id="vitals-strip"></div>
+
+      <h3 class="section-title">Organ systems</h3>
+      <div class="organ-grid" id="organ-grid"></div>
+
+      <div class="two-col single">
+        <div class="card" id="alerts-card"></div>
+      </div>
+
+      <p class="fineprint"><b>Simulation.</b> Every number here is made up and the clinical thresholds are provisional. Nothing in this app diagnoses, treats or triages a real person.</p>
+      <div class="builder-cosmos">
+<svg class="cosmos" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g><path d="M150 43 Q150 52 159 52 Q150 52 150 61 Q150 52 141 52 Q150 52 150 43 Z" fill="#ffd24a" opacity=".95"/><path d="M340 24 Q340 30 346 30 Q340 30 340 36 Q340 30 334 30 Q340 30 340 24 Z" fill="#ffd24a" opacity=".95"/><path d="M700 36 Q700 44 708 44 Q700 44 700 52 Q700 44 692 44 Q700 44 700 36 Z" fill="#ffd24a" opacity=".95"/><path d="M985 28 Q985 34 991 34 Q985 34 985 40 Q985 34 979 34 Q985 34 985 28 Z" fill="#ffd24a" opacity=".95"/><path d="M1180 89 Q1180 96 1187 96 Q1180 96 1180 103 Q1180 96 1173 96 Q1180 96 1180 89 Z" fill="#ffd24a" opacity=".95"/><circle cx="240" cy="88" r="2.5" fill="#ffffff"/><circle cx="640" cy="20" r="2.5" fill="#ffffff"/><circle cx="900" cy="88" r="2.5" fill="#ffffff"/></g>
+  <circle cx="470" cy="58" r="9" fill="#bfe6ff"/>
+  <circle cx="962" cy="46" r="7" fill="#ffd9c6"/>
+  <g class="bob bob-c">
+    <circle cx="92" cy="234" r="26" fill="#c9b8ff" stroke="#7f68d6" stroke-width="4"/>
+    <circle cx="84" cy="226" r="5.5" fill="#e6ddff"/>
+    <circle cx="102" cy="242" r="4" fill="#e6ddff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="300" cy="220" r="46" fill="#8fe6c0" stroke="#2f9e78" stroke-width="4.5"/>
+    <circle cx="283" cy="208" r="5.5" fill="#1f3d4d"/>
+    <circle cx="317" cy="208" r="5.5" fill="#1f3d4d"/>
+    <path d="M280 232 q20 18 40 0" fill="none" stroke="#1f3d4d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="562" cy="238" r="34" fill="#ff9d8c" stroke="#d9664f" stroke-width="4"/>
+    <circle cx="550" cy="226" r="7" fill="#ffd2c9"/>
+    <circle cx="576" cy="244" r="5" fill="#ffd2c9"/>
+  </g>
+  <g class="bob bob-c">
+    <circle cx="832" cy="212" r="40" fill="#8fd0ff" stroke="#2f7fb0" stroke-width="4"/>
+    <ellipse cx="832" cy="212" rx="72" ry="17" fill="none" stroke="#2f7fb0" stroke-width="5.5" transform="rotate(-16 832 212)"/>
+  </g>
+  <g class="bob bob-a">
+    <g stroke="#f6b23f" stroke-width="7" stroke-linecap="round"><line x1="1170.0" y1="150.0" x2="1190.0" y2="150.0"/><line x1="1143.6" y1="213.6" x2="1157.8" y2="227.8"/><line x1="1080.0" y1="240.0" x2="1080.0" y2="260.0"/><line x1="1016.4" y1="213.6" x2="1002.2" y2="227.8"/><line x1="990.0" y1="150.0" x2="970.0" y2="150.0"/><line x1="1016.4" y1="86.4" x2="1002.2" y2="72.2"/><line x1="1080.0" y1="60.0" x2="1080.0" y2="40.0"/><line x1="1143.6" y1="86.4" x2="1157.8" y2="72.2"/></g>
+    <circle cx="1080" cy="150" r="76" fill="#ffd24a" stroke="#eda63a" stroke-width="5"/>
+    <circle cx="1058" cy="138" r="7" fill="#2a3b5c"/>
+    <circle cx="1102" cy="138" r="7" fill="#2a3b5c"/>
+    <path d="M1052 166 q28 26 56 0" fill="none" stroke="#2a3b5c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="1006" cy="232" r="18" fill="#a8dcff" stroke="#2f7fb0" stroke-width="3"/>
+    <circle cx="1000" cy="226" r="4" fill="#e2f3ff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="700" cy="238" r="15" fill="#ffd7b0" stroke="#e0a06a" stroke-width="3"/>
+  </g>
+  <circle cx="902" cy="146" r="7" fill="#e9f6ff" stroke="#9fc9e8" stroke-width="2.5"/>
+  <path d="M872 66 L806 104" stroke="#ffe6a8" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <circle cx="876" cy="63" r="4" fill="#fff3cd"/>
+  <circle cx="1092" cy="98" r="2.6" fill="#ffffff"/>
+  <circle cx="58" cy="122" r="2.6" fill="#ffffff"/>
+  <circle cx="420" cy="118" r="2.2" fill="#ffffff"/>
+  <circle cx="740" cy="112" r="2.2" fill="#ffffff"/>
+</svg>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============================ CLINICAL ============================ -->
+<div id="view-clinical" class="view" hidden>
+<svg class="sky-scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<g class="sky-upper" aria-hidden="true"><circle cx="527" cy="174" r="1.7" fill="#cdbdf5" opacity="0.57"/><circle cx="245" cy="157" r="2.1" fill="#ffffff" opacity="0.62"/><circle cx="497" cy="82" r="2.2" fill="#ffffff" opacity="0.35"/><circle cx="583" cy="22" r="2.6" fill="#a9dcc4" opacity="0.4"/><circle cx="401" cy="267" r="2.8" fill="#a9dcc4" opacity="0.4"/><circle cx="668" cy="68" r="1.5" fill="#ffd98a" opacity="0.49"/><circle cx="429" cy="123" r="1.7" fill="#b9d5f0" opacity="0.58"/><circle cx="1157" cy="232" r="2.2" fill="#ffffff" opacity="0.37"/><circle cx="444" cy="176" r="2.6" fill="#b9d5f0" opacity="0.51"/><circle cx="172" cy="283" r="2.8" fill="#ffd98a" opacity="0.47"/><circle cx="1140" cy="70" r="1.9" fill="#ffffff" opacity="0.37"/><circle cx="837" cy="306" r="2.7" fill="#ffffff" opacity="0.42"/><circle cx="1182" cy="249" r="2.0" fill="#cdbdf5" opacity="0.56"/><circle cx="797" cy="14" r="2.7" fill="#b9d5f0" opacity="0.36"/><circle cx="1305" cy="28" r="2.4" fill="#a9dcc4" opacity="0.38"/><circle cx="1042" cy="296" r="2.4" fill="#b9d5f0" opacity="0.53"/><circle cx="1427" cy="343" r="1.5" fill="#ffd98a" opacity="0.49"/><circle cx="45" cy="256" r="2.7" fill="#a9dcc4" opacity="0.51"/><circle cx="137" cy="254" r="1.6" fill="#b9d5f0" opacity="0.54"/><circle cx="501" cy="53" r="2.3" fill="#a9dcc4" opacity="0.38"/><circle cx="809" cy="251" r="1.5" fill="#cdbdf5" opacity="0.41"/><circle cx="439" cy="52" r="1.6" fill="#cdbdf5" opacity="0.36"/><circle cx="487" cy="351" r="2.1" fill="#a9dcc4" opacity="0.61"/><circle cx="1190" cy="315" r="2.0" fill="#ffffff" opacity="0.42"/><circle cx="221" cy="249" r="2.3" fill="#ffd98a" opacity="0.5"/><circle cx="599" cy="240" r="2.6" fill="#b9d5f0" opacity="0.51"/><circle cx="154" cy="26" r="1.4" fill="#cdbdf5" opacity="0.35"/><circle cx="1358" cy="63" r="2.1" fill="#b9d5f0" opacity="0.56"/><circle cx="348" cy="63" r="2.7" fill="#a9dcc4" opacity="0.43"/><circle cx="1010" cy="280" r="2.4" fill="#a9dcc4" opacity="0.4"/><circle cx="1341" cy="227" r="2.6" fill="#ffd98a" opacity="0.58"/><circle cx="186" cy="276" r="1.9" fill="#cdbdf5" opacity="0.56"/><circle cx="764" cy="356" r="2.1" fill="#ffffff" opacity="0.46"/><circle cx="1104" cy="213" r="2.8" fill="#ffd98a" opacity="0.45"/><circle cx="1160" cy="345" r="1.8" fill="#b9d5f0" opacity="0.42"/><circle cx="221" cy="82" r="1.6" fill="#b9d5f0" opacity="0.41"/><circle cx="1215" cy="327" r="2.2" fill="#ffffff" opacity="0.37"/><circle cx="55" cy="308" r="1.6" fill="#cdbdf5" opacity="0.42"/><circle cx="339" cy="342" r="2.8" fill="#b9d5f0" opacity="0.53"/><circle cx="1287" cy="306" r="2.7" fill="#b9d5f0" opacity="0.59"/><circle cx="625" cy="48" r="1.9" fill="#ffffff" opacity="0.55"/><circle cx="20" cy="32" r="2.0" fill="#cdbdf5" opacity="0.48"/><circle cx="1101" cy="47" r="2.0" fill="#b9d5f0" opacity="0.36"/><circle cx="269" cy="27" r="2.7" fill="#ffd98a" opacity="0.57"/><circle cx="532" cy="332" r="2.7" fill="#cdbdf5" opacity="0.5"/><circle cx="1378" cy="52" r="1.5" fill="#ffffff" opacity="0.62"/><circle cx="83" cy="170" r="2.8" fill="#ffd98a" opacity="0.8"/><circle cx="43" cy="232" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="95" cy="296" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="106" cy="372" r="3.1" fill="#ffffff" opacity="0.8"/><circle cx="75" cy="438" r="2.6" fill="#ffffff" opacity="0.8"/><circle cx="63" cy="502" r="2.4" fill="#ffd98a" opacity="0.8"/><circle cx="107" cy="566" r="2.7" fill="#ffd98a" opacity="0.8"/><circle cx="106" cy="620" r="2.7" fill="#ffd98a" opacity="0.8"/><circle cx="1408" cy="140" r="3.2" fill="#cdbdf5" opacity="0.8"/><circle cx="1349" cy="208" r="2.7" fill="#cdbdf5" opacity="0.8"/><circle cx="1336" cy="280" r="2.5" fill="#cdbdf5" opacity="0.8"/><circle cx="1402" cy="350" r="3.0" fill="#cdbdf5" opacity="0.8"/><circle cx="1406" cy="430" r="2.6" fill="#cdbdf5" opacity="0.8"/><circle cx="1366" cy="500" r="2.6" fill="#cdbdf5" opacity="0.8"/><circle cx="1406" cy="572" r="2.7" fill="#cdbdf5" opacity="0.8"/><circle cx="1388" cy="636" r="2.8" fill="#ffffff" opacity="0.8"/><g opacity=".7" transform="translate(72 470) rotate(-24) scale(1.35)"><ellipse rx="40" ry="10" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.45"/><ellipse rx="27" ry="7" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.6"/><ellipse rx="15" ry="4" fill="none" stroke="#b09be8" stroke-width="2.2" opacity="0.8"/><circle r="5" fill="#b09be8" opacity=".95"/></g><g opacity=".7" transform="translate(1386 196) rotate(18) scale(1.15)"><ellipse rx="40" ry="10" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.45"/><ellipse rx="27" ry="7" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.6"/><ellipse rx="15" ry="4" fill="none" stroke="#8fc4ea" stroke-width="2.2" opacity="0.8"/><circle r="5" fill="#8fc4ea" opacity=".95"/></g><g opacity=".95" transform="translate(78 296)"><ellipse rx="40" ry="8" fill="none" stroke="#8d7ad6" stroke-width="3" transform="rotate(-16)"/><circle r="24" fill="#c9b8ff" stroke="#8d7ad6" stroke-width="3"/><circle cx="-8" cy="-7" r="4" fill="#e6ddff"/><circle cx="7" cy="8" r="3" fill="#e6ddff"/></g><g opacity=".95" transform="translate(1370 372)"><circle r="19" fill="#ffc9b3" stroke="#e08a63" stroke-width="3"/><path d="M-19 -6 q19 9 38 0" fill="none" stroke="#e08a63" stroke-width="2.4" opacity=".7"/><path d="M-19 6 q19 9 38 0" fill="none" stroke="#e08a63" stroke-width="2.4" opacity=".7"/></g><circle cx="1330" cy="318" r="9" fill="#8fe6c0" stroke="#2f9e78" stroke-width="2.4" opacity=".95"/><circle cx="112" cy="392" r="7" fill="#bfe6ff" stroke="#5aa8d6" stroke-width="2.2" opacity=".95"/><path d="M186 43 Q186 54 197 54 Q186 54 186 65 Q186 54 175 54 Q186 54 186 43 Z" fill="#ffd24a" opacity=".7"/><path d="M1290 31 Q1290 42 1301 42 Q1290 42 1290 53 Q1290 42 1279 42 Q1290 42 1290 31 Z" fill="#ffd24a" opacity=".7"/><path d="M140 139 Q140 150 151 150 Q140 150 140 161 Q140 150 129 150 Q140 150 140 139 Z" fill="#ffd24a" opacity=".7"/><path d="M1330 589 Q1330 600 1341 600 Q1330 600 1330 611 Q1330 600 1319 600 Q1330 600 1330 589 Z" fill="#ffd24a" opacity=".7"/><path d="M660 15 Q660 26 671 26 Q660 26 660 37 Q660 26 649 26 Q660 26 660 15 Z" fill="#ffd24a" opacity=".7"/><path d="M1010 289 Q1010 300 1021 300 Q1010 300 1010 311 Q1010 300 999 300 Q1010 300 1010 289 Z" fill="#ffd24a" opacity=".7"/><path d="M300 459 Q300 470 311 470 Q300 470 300 481 Q300 470 289 470 Q300 470 300 459 Z" fill="#ffd24a" opacity=".7"/><path d="M1150 139 Q1150 150 1161 150 Q1150 150 1150 161 Q1150 150 1139 150 Q1150 150 1150 139 Z" fill="#ffd24a" opacity=".7"/></g>
+  <g fill="#ffffff">
+    <circle cx="1180" cy="52" r="2.6"/><circle cx="980" cy="118" r="2"/><circle cx="1324" cy="152" r="2.2"/>
+    <circle cx="862" cy="44" r="1.8"/><circle cx="702" cy="96" r="2.2"/><circle cx="424" cy="54" r="1.8"/>
+    <circle cx="1262" cy="250" r="2"/><circle cx="548" cy="140" r="1.8"/><circle cx="300" cy="26" r="2"/>
+    <circle cx="120" cy="120" r="1.8"/><circle cx="240" cy="200" r="1.6"/><circle cx="640" cy="210" r="1.8"/>
+    <circle cx="1060" cy="320" r="1.8"/><circle cx="1390" cy="330" r="2"/><circle cx="760" cy="300" r="1.6"/>
+    <circle cx="480" cy="250" r="1.6"/><circle cx="1340" cy="60" r="1.6"/>
+  </g>
+  <path d="M1112 78 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#ffd24a"/>
+  <path d="M756 190 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd24a"/>
+  <path d="M432 236 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffffff" opacity=".9"/>
+  <path d="M214 108 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" fill="#ffffff" opacity=".85"/>
+
+  <path d="M1332 118 L1168 206" stroke="#ffe6a8" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+  <path d="M1332 118 L1210 182" stroke="#fff3e0" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <circle cx="1334" cy="116" r="9" fill="#fff3e0" stroke="#1f3a5f" stroke-width="3"/>
+
+  <g>
+    <circle cx="1240" cy="632" r="332" fill="#ff9d8c"/>
+    <clipPath id="ggC"><circle cx="1240" cy="632" r="332"/></clipPath>
+    <g clip-path="url(#ggC)">
+      <rect x="880" y="296" width="740" height="46" fill="#ffd7b0"/>
+      <rect x="880" y="348" width="740" height="34" fill="#ffb488"/>
+      <rect x="880" y="388" width="740" height="54" fill="#ff8f7a"/>
+      <rect x="880" y="448" width="740" height="30" fill="#ffe6c9"/>
+      <rect x="880" y="484" width="740" height="58" fill="#ff9d8c"/>
+      <rect x="880" y="548" width="740" height="36" fill="#ff7a6b"/>
+      <rect x="880" y="590" width="740" height="60" fill="#ffb488"/>
+    </g>
+    <circle cx="1240" cy="632" r="332" fill="none" stroke="#1f3a5f" stroke-width="6"/>
+  </g>
+  <g>
+    <circle cx="96" cy="646" r="206" fill="#ffd7b0"/>
+    <clipPath id="ggCb"><circle cx="96" cy="646" r="206"/></clipPath>
+    <g clip-path="url(#ggCb)">
+      <rect x="-160" y="470" width="520" height="34" fill="#ffb488"/>
+      <rect x="-160" y="512" width="520" height="26" fill="#ffe6c9"/>
+      <rect x="-160" y="546" width="520" height="42" fill="#ff9d8c"/>
+      <rect x="-160" y="596" width="520" height="30" fill="#ffd7b0"/>
+    </g>
+    <circle cx="96" cy="646" r="206" fill="none" stroke="#1f3a5f" stroke-width="6"/>
+  </g>
+
+  <g>
+    <circle cx="892" cy="486" r="56" fill="#c9b8ff" stroke="#1f3a5f" stroke-width="5"/>
+    <ellipse cx="892" cy="486" rx="98" ry="22" fill="none" stroke="#1f3a5f" stroke-width="6" transform="rotate(-16 892 486)"/>
+  </g>
+  <g>
+    <circle cx="560" cy="536" r="36" fill="#8fe6c0" stroke="#1f3a5f" stroke-width="4.5"/>
+    <ellipse cx="560" cy="536" rx="62" ry="14" fill="none" stroke="#1f3a5f" stroke-width="5" transform="rotate(12 560 536)"/>
+  </g>
+  <g>
+    <circle cx="1044" cy="392" r="28" fill="#fff3e0" stroke="#1f3a5f" stroke-width="4"/>
+    <circle cx="1034" cy="384" r="6.5" fill="#f0dcc2"/>
+    <circle cx="1053" cy="402" r="4.5" fill="#f0dcc2"/>
+  </g>
+
+  <path d="M-20 500 q64 -44 128 -12 q52 -52 124 -20 q62 -32 122 8 q72 -40 142 -2 q62 -28 132 10 q70 -20 142 18 q62 16 132 -2 q72 -12 142 20 q62 18 124 -2 q62 -12 122 22 L1460 640 L-20 640 Z" fill="#fff3e0" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-20 556 q70 -42 140 -8 q60 -32 130 4 q70 -32 140 4 q62 -24 132 10 q70 -14 140 22 q62 8 132 -12 q70 -16 132 18 q62 22 122 -4 L1460 640 L-20 640 Z" fill="#ffc2b4" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-20 600 q80 -28 160 2 q70 -22 150 6 q80 -16 160 8 q70 6 150 -6 q80 -10 160 12 q70 12 150 -4 q80 -10 150 14 L1460 640 L-20 640 Z" fill="#ff9d8c" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M700 566 q60 -24 120 0 q56 -18 116 8 q60 -6 118 12 L1460 640 L700 640 Z" fill="#7fd8d0" stroke="#1f3a5f" stroke-width="5" stroke-linejoin="round"/>
+</svg>
+
+<div class="sky-stars" aria-hidden="true"></div>
+<div class="sky-grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">CO</div>
+    <div>
+      <h1>CardiOrbit</h1>
+      <p class="tagline">Six-organ-system astronaut health assessment and integrated triage</p>
+    </div>
+  </div>
+  <div class="banner" role="note">
+    <strong>SIMULATION / PROTOTYPE</strong>
+    <span>Mocked data for demonstration only. Not a clinical tool, not a medical device, not flight-certified. Thresholds are provisional.</span>
+  </div>
+  <button id="back-to-mission" class="back-btn" type="button">Mission view</button>
+</header>
+
+<div class="layout">
+
+  <aside class="rail">
+    <h2>Test scenarios</h2>
+    <p class="rail-note">Mocked crew data. Each scenario drives the whole pipeline: all six organ-system modules, then integrated triage.</p>
+    <div id="scenario-list" class="scenario-list"></div>
+
+    <h2 class="rail-sub">Display</h2>
+    <button id="drift-toggle" class="toggle" type="button" aria-pressed="false">Live drift: off</button>
+    <button id="json-toggle" class="toggle" type="button" aria-pressed="false">Raw pipeline JSON: off</button>
+    <p class="rail-note small">Live drift adds a slow random walk to the vitals so you can watch the pipeline re-run. Off by default.</p>
+  </aside>
+
+  <main>
+    <section id="scenario-head" class="panel scenario-head"></section>
+    <section id="triage-summary" class="panel triage-summary"></section>
+    <section id="vitals" class="panel"></section>
+    <section id="modules" class="modules"></section>
+    <section id="triage-detail" class="panel"></section>
+    <section id="diagnoses" class="panel"></section>
+    <section id="config-panel" class="panel"></section>
+    <section id="raw-json" class="panel" hidden></section>
+  </main>
+
+</div>
+
+
+<footer class="footer">
+  <p><strong>CardiOrbit</strong> is a student prototype built for the NASA Space Apps Challenge 2026 (local event, 6th of October). It implements the seven pseudocode modules and the shared-functions file from the original specification, with mocked inputs.</p>
+  <p>Every number shown is simulated. Nothing here diagnoses, treats or triages a real person. Clinical thresholds are provisional and must be reviewed by a flight surgeon before any real use.</p>
+</footer>
+
+<div class="clinical-cosmos">
+<svg class="cosmos" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g><path d="M150 43 Q150 52 159 52 Q150 52 150 61 Q150 52 141 52 Q150 52 150 43 Z" fill="#ffd24a" opacity=".95"/><path d="M340 24 Q340 30 346 30 Q340 30 340 36 Q340 30 334 30 Q340 30 340 24 Z" fill="#ffd24a" opacity=".95"/><path d="M700 36 Q700 44 708 44 Q700 44 700 52 Q700 44 692 44 Q700 44 700 36 Z" fill="#ffd24a" opacity=".95"/><path d="M985 28 Q985 34 991 34 Q985 34 985 40 Q985 34 979 34 Q985 34 985 28 Z" fill="#ffd24a" opacity=".95"/><path d="M1180 89 Q1180 96 1187 96 Q1180 96 1180 103 Q1180 96 1173 96 Q1180 96 1180 89 Z" fill="#ffd24a" opacity=".95"/><circle cx="240" cy="88" r="2.5" fill="#ffffff"/><circle cx="640" cy="20" r="2.5" fill="#ffffff"/><circle cx="900" cy="88" r="2.5" fill="#ffffff"/></g>
+  <circle cx="470" cy="58" r="9" fill="#bfe6ff"/>
+  <circle cx="962" cy="46" r="7" fill="#ffd9c6"/>
+  <g class="bob bob-c">
+    <circle cx="92" cy="234" r="26" fill="#c9b8ff" stroke="#7f68d6" stroke-width="4"/>
+    <circle cx="84" cy="226" r="5.5" fill="#e6ddff"/>
+    <circle cx="102" cy="242" r="4" fill="#e6ddff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="300" cy="220" r="46" fill="#8fe6c0" stroke="#2f9e78" stroke-width="4.5"/>
+    <circle cx="283" cy="208" r="5.5" fill="#1f3d4d"/>
+    <circle cx="317" cy="208" r="5.5" fill="#1f3d4d"/>
+    <path d="M280 232 q20 18 40 0" fill="none" stroke="#1f3d4d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="562" cy="238" r="34" fill="#ff9d8c" stroke="#d9664f" stroke-width="4"/>
+    <circle cx="550" cy="226" r="7" fill="#ffd2c9"/>
+    <circle cx="576" cy="244" r="5" fill="#ffd2c9"/>
+  </g>
+  <g class="bob bob-c">
+    <circle cx="832" cy="212" r="40" fill="#8fd0ff" stroke="#2f7fb0" stroke-width="4"/>
+    <ellipse cx="832" cy="212" rx="72" ry="17" fill="none" stroke="#2f7fb0" stroke-width="5.5" transform="rotate(-16 832 212)"/>
+  </g>
+  <g class="bob bob-a">
+    <g stroke="#f6b23f" stroke-width="7" stroke-linecap="round"><line x1="1170.0" y1="150.0" x2="1190.0" y2="150.0"/><line x1="1143.6" y1="213.6" x2="1157.8" y2="227.8"/><line x1="1080.0" y1="240.0" x2="1080.0" y2="260.0"/><line x1="1016.4" y1="213.6" x2="1002.2" y2="227.8"/><line x1="990.0" y1="150.0" x2="970.0" y2="150.0"/><line x1="1016.4" y1="86.4" x2="1002.2" y2="72.2"/><line x1="1080.0" y1="60.0" x2="1080.0" y2="40.0"/><line x1="1143.6" y1="86.4" x2="1157.8" y2="72.2"/></g>
+    <circle cx="1080" cy="150" r="76" fill="#ffd24a" stroke="#eda63a" stroke-width="5"/>
+    <circle cx="1058" cy="138" r="7" fill="#2a3b5c"/>
+    <circle cx="1102" cy="138" r="7" fill="#2a3b5c"/>
+    <path d="M1052 166 q28 26 56 0" fill="none" stroke="#2a3b5c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="bob bob-b">
+    <circle cx="1006" cy="232" r="18" fill="#a8dcff" stroke="#2f7fb0" stroke-width="3"/>
+    <circle cx="1000" cy="226" r="4" fill="#e2f3ff"/>
+  </g>
+  <g class="bob bob-a">
+    <circle cx="700" cy="238" r="15" fill="#ffd7b0" stroke="#e0a06a" stroke-width="3"/>
+  </g>
+  <circle cx="902" cy="146" r="7" fill="#e9f6ff" stroke="#9fc9e8" stroke-width="2.5"/>
+  <path d="M872 66 L806 104" stroke="#ffe6a8" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <circle cx="876" cy="63" r="4" fill="#fff3cd"/>
+  <circle cx="1092" cy="98" r="2.6" fill="#ffffff"/>
+  <circle cx="58" cy="122" r="2.6" fill="#ffffff"/>
+  <circle cx="420" cy="118" r="2.2" fill="#ffffff"/>
+  <circle cx="740" cy="112" r="2.2" fill="#ffffff"/>
+</svg>
+</div>
+
+</div>
+
+<script src="js/core/common.js"></script>
+<script src="js/core/config.js"></script>
+<script src="js/modules/cardiac.js"></script>
+<script src="js/modules/pulmonary.js"></script>
+<script src="js/modules/neuro.js"></script>
+<script src="js/modules/musculoskeletal.js"></script>
+<script src="js/modules/radiation.js"></script>
+<script src="js/modules/trauma.js"></script>
+<script src="js/modules/triage.js"></script>
+<script src="js/core/orchestrator.js"></script>
+<script src="js/data/scenarios.js"></script>
+<script src="js/data/insults.js"></script>
+<script src="js/data/protocol-steps.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/app.js"></script>
+<script src="js/ui/experience.js"></script>
+</body>
+</html>
